@@ -418,6 +418,9 @@ define gui.nvl_button_xalign = 0.0
 
 define gui.language = "unicode"
 
+init python:
+    config.language = "english"
+
 
 ################################################################################
 ## Мобильные устройства

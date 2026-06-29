@@ -755,6 +755,12 @@ screen preferences():
                     textbutton _("После выборов") action Preference("after choices", "toggle")
                     textbutton _("Переходов") action InvertSelected(Preference("transitions", "toggle"))
 
+                vbox:
+                    style_prefix "language"
+                    label _("Язык")
+                    textbutton _("Русский") action Language(None)
+                    textbutton _("Английский") action Language("english")
+
                 ## Дополнительные vbox'ы типа "radio_pref" или "check_pref"
                 ## могут быть добавлены сюда для добавления новых настроек.
 

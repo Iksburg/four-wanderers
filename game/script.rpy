@@ -1,11 +1,11 @@
 ﻿# --- ОБЪЯВЛЕНИЕ ПЕРСОНАЖЕЙ ---
-define a = Character("Ами", color="#4db6ac")
-define k = Character("Кучер", color="#ff8a65")
-define sys = Character("Система", color="#aeea00", what_italic=True) # what_italic - курсивный текст
-define t = Character("Торвальд", color="#ffcc80")
-define grog = Character("Грог", color="#7cb342")
-define sten = Character("Стен", color="#90a4ae")
-define kai = Character("Кай Алари", color="#b39ddb")
+define a = Character(_("Ами"), color="#4db6ac")
+define k = Character(_("Кучер"), color="#ff8a65")
+define sys = Character(_("Система"), color="#aeea00", what_italic=True) # what_italic - курсивный текст
+define t = Character(_("Торвальд"), color="#ffcc80")
+define grog = Character(_("Грог"), color="#7cb342")
+define sten = Character(_("Стен"), color="#90a4ae")
+define kai = Character(_("Кай Алари"), color="#b39ddb")
 
 # --- ПЕРЕМЕННЫЕ ---
 default silver_coins = 20 
