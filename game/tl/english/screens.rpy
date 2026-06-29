@@ -346,3 +346,19 @@ translate english strings:
     old "Меню"
     new "Menu"
 
+# TODO: Translation updated at 2026-06-29 23:04
+
+translate english strings:
+
+    # game/screens.rpy:1667
+    old "серебра"
+    new "silver"
+
+    # game/screens.rpy:1713
+    old "Конец эпизода 0"
+    new "End of Episode 0"
+
+    # game/screens.rpy:1719
+    old "Продолжение следует…"
+    new "To be continued…"
+

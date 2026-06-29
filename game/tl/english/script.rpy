@@ -90,12 +90,6 @@ translate english pay_money_ac50342e:
     # "У вас осталось: [silver_coins]. Кучер уезжает."
     "You have [silver_coins] silver left. The coachman drives off."
 
-# game/script.rpy:80
-translate english intimidate_check_6a0fcdb8:
-
-    # sys "Бросок кубика: [d20_roll]"
-    sys "Dice roll: [d20_roll]"
-
 # game/script.rpy:84
 translate english intimidate_check_99a6be2b:
 
@@ -149,12 +143,6 @@ translate english intimidate_check_95dfba5b:
 
     # "Ами вынужден заплатить. У вас осталось: [silver_coins]. Кучер уезжает, посмеиваясь."
     "Ami is forced to pay. You have [silver_coins] silver left. The coachman drives off, chuckling."
-
-# game/script.rpy:114
-translate english persuasion_check_6a0fcdb8:
-
-    # sys "Бросок кубика: [d20_roll]"
-    sys "Dice roll: [d20_roll]"
 
 # game/script.rpy:118
 translate english persuasion_check_c2f8ad2e:
@@ -408,12 +396,6 @@ translate english persuasion_attempt_1_f30cf8c7:
     # a "Четыре серебряных? За эти деньги можно купить бочонок. Давай сойдемся на двух монетах. Это честная цена для уставшего путника, а ты не обеднеешь."
     a "Four silver? For that you could buy a whole keg. Let's settle on two coins. That's a fair price for a weary traveler, and you won't go broke over it."
 
-# game/script.rpy:301
-translate english persuasion_attempt_1_6a0fcdb8:
-
-    # sys "Бросок кубика: [d20_roll]"
-    sys "Dice roll: [d20_roll]"
-
 # game/script.rpy:306
 translate english persuasion_attempt_1_c53b5f23:
 
@@ -438,12 +420,6 @@ translate english persuasion_attempt_2_573e03db:
     # a "За последние полгода я побывал в разных тавернах с нормальным элем. И нигде в них не было настолько дорогого эля. Две монеты - справедливая цена."
     a "These past six months I've been through plenty of taverns with decent ale. Not one of them charged this much. Two coins is a fair price."
 
-# game/script.rpy:332
-translate english persuasion_attempt_2_6a0fcdb8:
-
-    # sys "Бросок кубика: [d20_roll]"
-    sys "Dice roll: [d20_roll]"
-
 # game/script.rpy:337
 translate english persuasion_attempt_2_b59e88e0:
 
@@ -467,12 +443,6 @@ translate english persuasion_attempt_3_1359f291:
 
     # a "А может..."
     a "Maybe I could..."
-
-# game/script.rpy:363
-translate english persuasion_attempt_3_33f310c0:
-
-    # "[TODO: Эта ветка будет дописана позже.]"
-    "[TODO: This branch will be written later.]"
 
 # game/script.rpy:374
 translate english get_info_0030e500:
@@ -648,12 +618,6 @@ translate english elf_deception_8772e1cb:
     # a "Я не первый встречный. Я член команды Освика и сейчас на задании по поручению капитана."
     a "I'm no random stranger. I'm a member of Osvik's crew, here on the captain's orders."
 
-# game/script.rpy:492
-translate english elf_deception_6a0fcdb8:
-
-    # sys "Бросок кубика: [d20_roll]"
-    sys "Dice roll: [d20_roll]"
-
 # game/script.rpy:497
 translate english elf_deception_c1b8e9b7:
 
@@ -671,12 +635,6 @@ translate english elf_persuasion_893293ed:
 
     # a "У меня есть одно очень важное личное дело и любая деталь может помочь. Мне нужно вернуть пропавший груз капитана Освика. Печать на этом грузе - всё, что у меня есть."
     a "I'm dealing with a very important personal matter, and any detail could help. I need to recover Captain Osvik's lost cargo. The seal on that cargo is all I have left."
-
-# game/script.rpy:515
-translate english elf_persuasion_6a0fcdb8:
-
-    # sys "Бросок кубика: [d20_roll]"
-    sys "Dice roll: [d20_roll]"
 
 # game/script.rpy:520
 translate english elf_persuasion_ef2ed8ca:
@@ -870,11 +828,6 @@ translate english scene_8_stairs_start_18db1ba7:
     # "Тьма накрыла сознание плотным одеялом."
     "Darkness settled over his mind like a heavy blanket."
 
-# game/script.rpy:697
-translate english scene_8_stairs_start_bead9021:
-
-    # centered "{b}{size=+10}ПРОДОЛЖЕНИЕ СЛЕДУЕТ...{/size}{/b}"
-    centered "{b}{size=+10}TO BE CONTINUED...{/size}{/b}"
 
 translate english strings:
 
@@ -910,13 +863,6 @@ translate english strings:
     old "Ладно, подавись. (Заплатить 5 серебряных)"
     new "Fine, choke on it. (Pay 5 silver)"
 
-    # game/script.rpy:56
-    old "[[Запугивание] Ты хоть знаешь, с кем связался?"
-    new "[[Intimidation] Do you even know who you're dealing with?"
-
-    # game/script.rpy:59
-    old "[[Убеждение] Ты уже получил сполна."
-    new "[[Persuasion] You've already been paid in full."
 
     # game/script.rpy:247
     old "[[Заплатить] Информация стоит денег. (4 серебряных)"
@@ -926,17 +872,11 @@ translate english strings:
     old "[[Отказаться] Я сам найду ответы."
     new "[[Refuse] I'll find my own answers."
 
-    # game/script.rpy:253
-    old "[[Убеждение] Это грабеж."
-    new "[[Persuasion] This is robbery."
 
     # game/script.rpy:319
     old "[[Заплатить] Ладно, держи 4 серебряных."
     new "[[Pay] Fine, here's 4 silver."
 
-    # game/script.rpy:322
-    old "[[Убеждение] Этот эль не стоит таких денег."
-    new "[[Persuasion] This ale isn't worth that kind of money."
 
     # game/script.rpy:349
     old "[[Заплатить] Чёрт с тобой. (4 серебряных)"
@@ -954,13 +894,6 @@ translate english strings:
     old "Подслушать разговор моряков"
     new "Eavesdrop on the sailors"
 
-    # game/script.rpy:477
-    old "[[Обман] Я член команды Освика."
-    new "[[Deception] I'm a member of Osvik's crew."
-
-    # game/script.rpy:480
-    old "[[Убеждение] Это важное личное дело."
-    new "[[Persuasion] This is an important personal matter."
 
     # game/script.rpy:551
     old "Подняться на второй этаж следом за эльфом."
@@ -985,3 +918,67 @@ translate english strings:
     # game/script.rpy:586
     old "Я тебя понял. (Закончить разговор)"
     new "Understood. (End the conversation)"
+# TODO: Translation updated at 2026-06-29 23:04
+
+# game/script.rpy:392
+translate english persuasion_attempt_3_c46c505b:
+
+    # "[[TODO: Эта ветка будет дописана позже.]"
+    "[[TODO: This branch will be written later.]"
+
+translate english strings:
+
+    # game/script.rpy:52
+    old "Врата Лювейна"
+    new "The Gates of Luvein"
+
+    # game/script.rpy:86
+    old "[[Запугивание] (Сл 12) Ты хоть знаешь, с кем связался?"
+    new "[[Intimidation] (DC 12) Do you even know who you're dealing with?"
+
+    # game/script.rpy:89
+    old "[[Убеждение] (Сл 8) Ты уже получил сполна."
+    new "[[Persuasion] (DC 8) You've already been paid in full."
+
+    # game/script.rpy:172
+    old "Улицы Лювейна"
+    new "The Streets of Luvein"
+
+    # game/script.rpy:235
+    old "«Четыре Странника»"
+    new "The Four Wanderers"
+
+    # game/script.rpy:282
+    old "[[Убеждение] (Сл 20) Это грабеж."
+    new "[[Persuasion] (DC 20) This is robbery."
+
+    # game/script.rpy:351
+    old "[[Убеждение] (Сл 20) Этот эль не стоит таких денег."
+    new "[[Persuasion] (DC 20) This ale isn't worth that kind of money."
+
+    # game/script.rpy:506
+    old "[[Обман] (Сл 16) Я член команды Освика."
+    new "[[Deception] (DC 16) I'm a member of Osvik's crew."
+
+    # game/script.rpy:509
+    old "[[Убеждение] (Сл 14) Это важное личное дело."
+    new "[[Persuasion] (DC 14) This is an important personal matter."
+
+    # game/script.rpy:678
+    old "Шаг в темноту"
+    new "A Step into Darkness"
+
+# TODO: Translation updated at 2026-06-29 23:20
+
+# game/script.rpy:34
+translate english show_check_6b01dbf3:
+
+    # sys "Бросок d20: [last_roll] / Сл [last_dc] — Успех!"
+    sys "d20 roll: [last_roll] / DC [last_dc] — Success!"
+
+# game/script.rpy:36
+translate english show_check_44e34edf:
+
+    # sys "Бросок d20: [last_roll] / Сл [last_dc] — Провал."
+    sys "d20 roll: [last_roll] / DC [last_dc] — Failure."
+

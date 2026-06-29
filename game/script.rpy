@@ -8,18 +8,50 @@ define sten = Character(_("Стен"), color="#90a4ae")
 define kai = Character(_("Кай Алари"), color="#b39ddb")
 
 # --- ПЕРЕМЕННЫЕ ---
-default silver_coins = 20 
+default silver_coins = 20
 default torvald_asked = []
+
+# Результат последней проверки навыка (для показа игроку)
+default last_roll = 0
+default last_dc = 0
+default last_success = False
 
 # Эффект красной вспышки в самом конце
 image red_flash = Solid("#ff0000", alpha=0.3)
+
+# --- ПРОВЕРКА НАВЫКА (бросок d20 против Сложности) ---
+init python:
+    def roll_check(dc):
+        store.last_dc = dc
+        store.last_roll = renpy.random.randint(1, 20)
+        store.last_success = store.last_roll >= dc
+        return store.last_success
+
+# Показывает результат броска: бросок / Сложность / исход.
+# Исход вынесен в отдельные реплики, чтобы он корректно переводился.
+label show_check:
+    if last_success:
+        sys "Бросок d20: [last_roll] / Сл [last_dc] — Успех!"
+    else:
+        sys "Бросок d20: [last_roll] / Сл [last_dc] — Провал."
+    return
+
+# Показывает крупный заголовок сцены по центру экрана
+label show_chapter(title):
+    window hide
+    show screen chapter_title(title) with Dissolve(0.4)
+    pause 1.8
+    hide screen chapter_title with Dissolve(0.4)
+    return
 
 # --- НАЧАЛО ИГРЫ ---
 label start:
     # --- Сцена 1: Врата Лювейна ---
     
     scene bg city_gate
-    play music "road_music.mp3" fadein 2.0
+    play music "audio/road_music.mp3" fadein 2.0
+
+    call show_chapter(_("Врата Лювейна"))
 
     show ami neutral at left with dissolve
     
@@ -50,13 +82,13 @@ label start:
 
     # --- ВЫБОР ИГРОКА ---
     menu:
-        "Ладно, подавись. (Заплатить 5 серебряных)":
+        "Ладно, подавись. (Заплатить 5 серебряных)" if silver_coins >= 5:
             jump pay_money
 
-        "[[Запугивание] Ты хоть знаешь, с кем связался?":
+        "[[Запугивание] (Сл 12) Ты хоть знаешь, с кем связался?":
             jump intimidate_check
 
-        "[[Убеждение] Ты уже получил сполна.":
+        "[[Убеждение] (Сл 8) Ты уже получил сполна.":
             jump persuasion_check
 
 # --- ВАРИАНТ 1: ЗАПЛАТИТЬ ---
@@ -64,22 +96,20 @@ label pay_money:
     a "Держи. Надеюсь, они встанут у тебя поперек горла."
 
     k "Вот и славно! Приятно иметь дело с понимающим человеком."
-    
-    $ silver_coins -= 5
+
+    $ silver_coins = max(0, silver_coins - 5)
     "У вас осталось: [silver_coins]. Кучер уезжает."
-    
+
     jump scene_2_port
 
 
 # --- ВАРИАНТ 2: ЗАПУГИВАНИЕ ---
 label intimidate_check:
 
-    # Бросок кубика
-    $ d20_roll = renpy.random.randint(1, 20)
-    
-    sys "Бросок кубика: [d20_roll]"
+    $ roll_check(12)
+    call show_check
 
-    if d20_roll >= 12:
+    if last_success:
         # --- УСПЕХ ---
         a "Слушай меня внимательно, старик. Я восемь лет ходил на корабле Освика Караванного. Я видел вещи, от которых ты бы поседел за секунду."
 
@@ -99,7 +129,7 @@ label intimidate_check:
 
         a "Тише ты! Чёрт с тобой, держи монеты. Только заткнись."
 
-        $ silver_coins -= 5
+        $ silver_coins = max(0, silver_coins - 5)
         "Ами вынужден заплатить. У вас осталось: [silver_coins]. Кучер уезжает, посмеиваясь."
 
     jump scene_2_port
@@ -108,12 +138,10 @@ label intimidate_check:
 # --- ВАРИАНТ 3: УБЕЖДЕНИЕ ---
 label persuasion_check:
 
-    # Бросок кубика
-    $ d20_roll = renpy.random.randint(1, 20)
+    $ roll_check(8)
+    call show_check
 
-    sys "Бросок кубика: [d20_roll]"
-
-    if d20_roll >= 8:
+    if last_success:
         # --- УСПЕХ ---
         a "Я заплатил тебе сполна, хватит на обратную дорогу и на взятку страже."
 
@@ -131,7 +159,7 @@ label persuasion_check:
 
         a "Ладно-ладно. Не нужно шума. Вот твои деньги."
 
-        $ silver_coins -= 5
+        $ silver_coins = max(0, silver_coins - 5)
         "Ами вынужден заплатить. У вас осталось: [silver_coins]. Кучер уезжает."
 
     jump scene_2_port
@@ -142,7 +170,9 @@ label scene_2_port:
     hide coachman neutral 
 
     scene bg luvein_street with dissolve
-    
+
+    call show_chapter(_("Улицы Лювейна"))
+
     "Лювейн встретил Ами суетой. Узкие улочки, вымощенные скользким от морской влаги камнем, петляли между высокими домами из серого кирпича."
     
     "Чем ближе к морю, тем громче становился шум: крики торговцев, скрип корабельных снастей и запах... густой запах гниющих водорослей и свежей рыбы."
@@ -189,7 +219,6 @@ label scene_2_port:
     
     hide ami neutral with dissolve
     
-    # Звуковой эффект не рааботает
     play sound "audio/door_open_heavy.mp3"
     
     "Тяжелая дверь со скрипом отворилась, и Ами окутал гул голосов, смешанный с запахом жареного мяса и эля."
@@ -203,7 +232,9 @@ label scene_3_tavern_interior:
     # TODO: Фон: Интерьер таверны (bg tavern_interior)
     scene bg tavern_interior with fade
 
-    play music "taverna_music.mp3" fadeout 1.0 fadein 1.0
+    play music "audio/taverna_music.mp3" fadeout 1.0 fadein 1.0
+
+    call show_chapter(_("«Четыре Странника»"))
 
     show ami neutral at left with dissolve
 
@@ -244,13 +275,13 @@ label scene_4_bartender_dialog:
 
     # --- ГЛАВНОЕ МЕНЮ ВЫБОРА ---
     menu:
-        "[[Заплатить] Информация стоит денег. (4 серебряных)":
+        "[[Заплатить] Информация стоит денег. (4 серебряных)" if silver_coins >= 4:
             jump pay_full_price
 
         "[[Отказаться] Я сам найду ответы.":
             jump refuse_service
 
-        "[[Убеждение] Это грабеж.":
+        "[[Убеждение] (Сл 20) Это грабеж.":
             jump persuasion_attempt_1
 
 
@@ -258,7 +289,7 @@ label scene_4_bartender_dialog:
 # ВЕТКА 1: ЗАПЛАТИТЬ ПОЛНУЮ ЦЕНУ
 # ==========================================
 label pay_full_price:
-    $ silver_coins -= 4
+    $ silver_coins = max(0, silver_coins - 4)
 
     "Вы заплатили за эль. У вас осталось: [silver_coins]."
 
@@ -297,29 +328,29 @@ label persuasion_attempt_1:
 
     a "Четыре серебряных? За эти деньги можно купить бочонок. Давай сойдемся на двух монетах. Это честная цена для уставшего путника, а ты не обеднеешь."
 
-    $ d20_roll = renpy.random.randint(1, 20)
-    sys "Бросок кубика: [d20_roll]"
+    $ roll_check(20)
+    call show_check
 
-    if d20_roll == 20:
+    if last_success:
         # УСПЕХ 1
-        
+
         t "У меня сегодня хорошее настроение, сделаю для тебя исключение. Но не рассчитывай, что в следующий раз я сделаю для тебя такую же акцию щедрости."
-        
-        $ silver_coins -= 2
+
+        $ silver_coins = max(0, silver_coins - 2)
         "Вы заплатили за эль. У вас осталось: [silver_coins]."
         jump get_info
-        
+
     else:
         # ПРОВАЛ 1
-        
+
         t "Я назвал цену ясно, парень. У меня нормальный эль, а не помои. Не нравится - пей воду из моря."
-        
+
         # Вложенный выбор после провала
         menu:
-            "[[Заплатить] Ладно, держи 4 серебряных.":
+            "[[Заплатить] Ладно, держи 4 серебряных." if silver_coins >= 4:
                 jump pay_full_price
-            
-            "[[Убеждение] Этот эль не стоит таких денег.":
+
+            "[[Убеждение] (Сл 20) Этот эль не стоит таких денег.":
                 jump persuasion_attempt_2
 
 
@@ -328,30 +359,30 @@ label persuasion_attempt_2:
 
     a "За последние полгода я побывал в разных тавернах с нормальным элем. И нигде в них не было настолько дорогого эля. Две монеты - справедливая цена."
 
-    $ d20_roll = renpy.random.randint(1, 20)
-    sys "Бросок кубика: [d20_roll]"
+    $ roll_check(20)
+    call show_check
 
-    if d20_roll == 20:
+    if last_success:
         # УСПЕХ 2
-        
+
         t "Твоя взяла, но даже не думай, что такое хоть когда-нибудь ещё повторится. Давай сюда свои 2 монеты."
-        
-        $ silver_coins -= 2
+
+        $ silver_coins = max(0, silver_coins - 2)
         "Вы заплатили за эль. У вас осталось: [silver_coins]."
         jump get_info
-        
+
     else:
         # ПРОВАЛ 2
-        
+
         t "Это тебе не рынок, чтобы торговаться! Моя таверна - мои цены."
-        
+
         menu:
-            "[[Заплатить] Чёрт с тобой. (4 серебряных)":
+            "[[Заплатить] Чёрт с тобой. (4 серебряных)" if silver_coins >= 4:
                 jump pay_full_price
 
             "[[Отказаться] Я сам найду ответы.":
                 jump refuse_service
-                
+
             "[[Убеждение] Последняя попытка... (TODO)":
                 jump persuasion_attempt_3
 
@@ -360,7 +391,7 @@ label persuasion_attempt_2:
 label persuasion_attempt_3:
     
     a "А может..."
-    "[TODO: Эта ветка будет дописана позже.]"
+    "[[TODO: Эта ветка будет дописана позже.]"
     
     # Для теста пока возвращаем к оплате
     jump pay_full_price
@@ -474,10 +505,10 @@ label scene_6_elf_dialogue:
 
     # --- ВЫБОР ---
     menu:
-        "[[Обман] Я член команды Освика.":
+        "[[Обман] (Сл 16) Я член команды Освика.":
             jump elf_deception
 
-        "[[Убеждение] Это важное личное дело.":
+        "[[Убеждение] (Сл 14) Это важное личное дело.":
             jump elf_persuasion
 
 
@@ -488,10 +519,10 @@ label elf_deception:
     
     a "Я не первый встречный. Я член команды Освика и сейчас на задании по поручению капитана."
 
-    $ d20_roll = renpy.random.randint(1, 20)
-    sys "Бросок кубика: [d20_roll]"
+    $ roll_check(16)
+    call show_check
 
-    if d20_roll >= 16:
+    if last_success:
         # УСПЕХ
 
         kai "Член команды, говоришь? Как интересно. Вот только я прекрасно знаю список новой команды Освика, которую он набрал после инцидента. И твоего имени там нет. Хорошая попытка, но нет."
@@ -511,10 +542,10 @@ label elf_persuasion:
     
     a "У меня есть одно очень важное личное дело и любая деталь может помочь. Мне нужно вернуть пропавший груз капитана Освика. Печать на этом грузе - всё, что у меня есть."
 
-    $ d20_roll = renpy.random.randint(1, 20)
-    sys "Бросок кубика: [d20_roll]"
+    $ roll_check(14)
+    call show_check
 
-    if d20_roll >= 14:
+    if last_success:
         # УСПЕХ
 
         kai "Благородно. Если бы ты был членом его новой команды, я бы, возможно, поделился тем, что знаю. Но у меня нет никакой информации о тебе или для тебя."
@@ -644,7 +675,9 @@ label scene_7_torvald_end:
 label scene_8_stairs_start:
     scene bg stairs_dark with fade
 
-    stop music fadeout 7.0
+    stop music fadeout 2.0
+
+    call show_chapter(_("Шаг в темноту"))
 
     "Ами поставил ногу на первую ступень. Старое дубовое дерево отозвалось протяжным и неприятным скрипом."
 
@@ -692,9 +725,7 @@ label scene_8_stairs_start:
     # Пауза в темноте
     window hide
     pause 1.0
-    
-    # Вывод текста по центру экрана
-    centered "{b}{size=+10}ПРОДОЛЖЕНИЕ СЛЕДУЕТ...{/size}{/b}"
 
-    # Возврат в главное меню
-    return
+    # Экран конца эпизода (вместо резкого возврата в меню)
+    scene black with Dissolve(1.0)
+    call screen episode_end

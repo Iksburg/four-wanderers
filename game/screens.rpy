@@ -377,6 +377,21 @@ screen main_menu():
             text "[config.version]":
                 style "main_menu_version"
 
+    ## Быстрый выбор языка в главном меню (русский / английский).
+    hbox:
+        xalign 1.0
+        yalign 0.0
+        xoffset -30
+        yoffset 30
+        spacing 12
+
+        textbutton "RU" action Language(None) style "language_button"
+        textbutton "EN" action Language("english") style "language_button"
+
+
+style language_button is navigation_button
+style language_button_text is navigation_button_text
+
 
 style main_menu_frame is empty
 style main_menu_vbox is vbox
@@ -1620,6 +1635,101 @@ style vslider:
 style slider_vbox:
     variant "small"
     xsize None
+
+
+################################################################################
+## Пользовательские экраны новеллы
+################################################################################
+
+## HUD счётчика серебра ########################################################
+##
+## Небольшой постоянный счётчик монет в правом верхнем углу. Показывается только
+## во время игры (не в главном меню) и скрывается вместе с интерфейсом.
+
+screen money_hud():
+
+    zorder 90
+
+    if not main_menu and quick_menu:
+
+        frame:
+            style "money_hud_frame"
+            align (0.99, 0.02)
+
+            hbox:
+                spacing 9
+
+                text "[silver_coins]":
+                    size 33
+                    color "#ffffff"
+                    yalign 0.5
+
+                text _("серебра"):
+                    size 24
+                    color "#e0a366"
+                    yalign 0.5
+
+init python:
+    config.overlay_screens.append("money_hud")
+
+style money_hud_frame is frame:
+    padding (24, 10)
+    background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
+
+
+## Заголовок главы/сцены #######################################################
+##
+## Показывает крупную надпись по центру экрана. Используется лейблом
+## show_chapter в script.rpy.
+
+screen chapter_title(title):
+
+    zorder 60
+
+    text title:
+        align (0.5, 0.5)
+        size 78
+        color "#ffffff"
+        outlines [ (4, "#000000", 0, 0) ]
+        text_align 0.5
+        layout "subtitle"
+
+
+## Экран конца эпизода #########################################################
+##
+## Заменяет резкий возврат в главное меню после финальной сцены.
+
+screen episode_end():
+
+    tag menu
+
+    add "black"
+
+    vbox:
+        align (0.5, 0.5)
+        spacing 30
+        xmaximum 1400
+
+        text _("Конец эпизода 0"):
+            size 64
+            color "#ffffff"
+            xalign 0.5
+            text_align 0.5
+
+        text _("Продолжение следует…"):
+            size 40
+            color "#e0a366"
+            xalign 0.5
+            text_align 0.5
+
+        null height 30
+
+        hbox:
+            xalign 0.5
+            spacing 30
+
+            textbutton _("Главное меню") action MainMenu(confirm=False) style "navigation_button"
+            textbutton _("Загрузить") action ShowMenu("load") style "navigation_button"
 
 style slider_slider:
     variant "small"
